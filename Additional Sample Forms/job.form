@@ -1,0 +1,35 @@
+form jobApplication {
+    meta
+    title = "Job Application Form";
+
+    section applicantInfo {
+        field fullName: text required;
+        field emailAddress: email required;
+        field phoneNumber: text required pattern = "^[0-9\\-\\+]{9,15}$";
+        field birthdate: date required min = "1900-01-01" max = "2024-12-31";
+    }
+
+    section jobDetails {
+        field position: dropdown required options = ["Software Engineer", "Product Manager", "Designer", "QA Analyst"];
+        field experience: number required min = 0 max = 50;
+        field expectedSalary: number required min = 30000;
+        field availableStartDate: date required;
+    }
+
+    section documents {
+        field resume: file required accept = ".pdf,.doc,.docx";
+        field coverLetter: textarea rows = 6 cols = 40 required;
+        field portfolioLink: text pattern = "https?://.*";
+    }
+
+    section preferences {
+        field workType: radio required options = ["Full-time", "Part-time", "Remote", "Hybrid"];
+        field currentlyEmployed: checkbox default = false;
+    }
+
+    validate {
+        if experience < 1 {
+            error "At least 1 year of experience is required";
+        }
+    }
+}

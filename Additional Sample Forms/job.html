@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head><title>FormLangPP</title>
+<link rel="stylesheet" href="formstyles.css">
+</head>
+<body>
+<div class="form-container">
+<form name="jobApplication" method="post" action="#">
+<h1>FormLangPP</h1>
+<div class="form-group">
+<label for="fullName">fullName:</label>
+<input type="text" name="fullName" id="fullName" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="emailAddress">emailAddress:</label>
+<input type="email" name="emailAddress" id="emailAddress" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="phoneNumber">phoneNumber:</label>
+<input type="text" name="phoneNumber" id="phoneNumber" class="form-control" pattern="^[0-9\\-\\+]{9,15}$" required>
+</div>
+<div class="form-group">
+<label for="birthdate">birthdate:</label>
+<input type="date" name="birthdate" id="birthdate" class="form-control" max="2024-12-31" min="1900-01-01" required>
+</div>
+<div class="form-group">
+<label for="position">position:</label>
+<select name="position" id="position" class="form-control" options required>
+<option value="Software Engineer">Software Engineer</option>
+<option value="Product Manager">Product Manager</option>
+<option value="Designer">Designer</option>
+<option value="QA Analyst">QA Analyst</option>
+</select>
+</div>
+<div class="form-group">
+<label for="experience">experience:</label>
+<input type="number" name="experience" id="experience" class="form-control" max="50" min="0" required>
+</div>
+<div class="form-group">
+<label for="expectedSalary">expectedSalary:</label>
+<input type="number" name="expectedSalary" id="expectedSalary" class="form-control" min="30000" required>
+</div>
+<div class="form-group">
+<label for="availableStartDate">availableStartDate:</label>
+<input type="date" name="availableStartDate" id="availableStartDate" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="resume">resume:</label>
+<input type="file" name="resume" id="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+</div>
+<div class="form-group">
+<label for="coverLetter">coverLetter:</label>
+<textarea name="coverLetter" id="coverLetter" class="form-control" required cols="40" rows="6"></textarea>
+</div>
+<div class="form-group">
+<label for="portfolioLink">portfolioLink:</label>
+<input type="text" name="portfolioLink" id="portfolioLink" class="form-control" pattern="https?://.*">
+</div>
+<div class="form-group">
+<label for="workType">workType:</label>
+<div id="workType" class="form-control">
+<div class="radio-option">
+<input type="radio" name="workType" value="Full-time" id="workType_Full-time"><label for="workType_Full-time" class="option-label">Full-time</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="workType" value="Part-time" id="workType_Part-time"><label for="workType_Part-time" class="option-label">Part-time</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="workType" value="Remote" id="workType_Remote"><label for="workType_Remote" class="option-label">Remote</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="workType" value="Hybrid" id="workType_Hybrid"><label for="workType_Hybrid" class="option-label">Hybrid</label>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="currentlyEmployed">currentlyEmployed:</label>
+<input type="checkbox" name="currentlyEmployed" id="currentlyEmployed" class="form-control" value="false">
+</div>
+<!-- Validation: if experience < 1 then error: At least 1 year of experience is required -->
+<input type="submit" value="Submit">
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  e.preventDefault();  // prevent actual submission
+  alert('Form submitted successfully!');
+});
+</script>
+</form>
+</div>
+</body>
+</html>

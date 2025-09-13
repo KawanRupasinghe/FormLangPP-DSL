@@ -1,0 +1,17 @@
+form contactForm {
+    meta
+    title = "Contact Us";
+
+    section contactInfo {
+        field fullName: text required;
+        field emailAddress: email required;
+        field message: textarea rows = 6 cols = 40;
+        field contactMethod: radio required options = ["Email", "Phone"];
+    }
+
+    validate {
+        if fullName == "" {
+            error "Name cannot be empty";
+        }
+    }
+}

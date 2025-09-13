@@ -1,0 +1,23 @@
+form registrationForm {
+    meta
+    title = "Registration Form";
+
+    section personal {
+        field username: text required pattern = "[a-zA-Z0-9]+";
+        field securityCode: password required pattern = "[A-Za-z0-9]{6,}";
+        field age: number required min = 0 max = 120;
+        field DateOfBirth: date required min = "1900-01-01" max = "2024-12-31";
+        field gender: dropdown required default = "Male" options = ["Male", "Female", "Other"];
+        field emailAddress: email required;
+        field undergraduate: checkbox default = true;
+        field bio: textarea rows = 5 cols = 30 default = "Tell us about yourself";
+        field resume: file required accept = ".pdf,.docx";
+        field preferences: radio required options = ["On Site", "Online", "Hybrid"];
+    }
+
+    validate {
+        if age < 18 {
+            error "You must be at least 18 years old";
+        }
+    }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head><title>FormLangPP</title>
+<link rel="stylesheet" href="formstyles.css">
+</head>
+<body>
+<div class="form-container">
+<form name="eventRegistration" method="post" action="#">
+<h1>FormLangPP</h1>
+<div class="form-group">
+<label for="fullName">fullName:</label>
+<input type="text" name="fullName" id="fullName" class="form-control" pattern="[A-Za-z ]+" required>
+</div>
+<div class="form-group">
+<label for="emailAddress">emailAddress:</label>
+<input type="email" name="emailAddress" id="emailAddress" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="phoneNumber">phoneNumber:</label>
+<input type="text" name="phoneNumber" id="phoneNumber" class="form-control" pattern="[0-9]{10}" required>
+</div>
+<div class="form-group">
+<label for="age">age:</label>
+<input type="number" name="age" id="age" class="form-control" max="100" min="18" required>
+</div>
+<div class="form-group">
+<label for="gender">gender:</label>
+<select name="gender" id="gender" class="form-control" options value="Prefer not to say" required>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+<option value="Prefer not to say">Prefer not to say</option>
+</select>
+</div>
+<div class="form-group">
+<label for="eventType">eventType:</label>
+<select name="eventType" id="eventType" class="form-control" options required>
+<option value="Workshop">Workshop</option>
+<option value="Seminar">Seminar</option>
+<option value="Hackathon">Hackathon</option>
+<option value="Meetup">Meetup</option>
+</select>
+</div>
+<div class="form-group">
+<label for="session">session:</label>
+<div id="session" class="form-control">
+<div class="radio-option">
+<input type="radio" name="session" value="Morning" id="session_Morning"><label for="session_Morning" class="option-label">Morning</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="session" value="Afternoon" id="session_Afternoon"><label for="session_Afternoon" class="option-label">Afternoon</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="session" value="Evening" id="session_Evening"><label for="session_Evening" class="option-label">Evening</label>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="topics">topics:</label>
+<input type="checkbox" name="topics" id="topics" class="form-control" options>
+</div>
+<div class="form-group">
+<label for="attendanceMode">attendanceMode:</label>
+<div id="attendanceMode" class="form-control">
+<div class="radio-option">
+<input type="radio" name="attendanceMode" value="Onsite" id="attendanceMode_Onsite"><label for="attendanceMode_Onsite" class="option-label">Onsite</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="attendanceMode" value="Online" id="attendanceMode_Online"><label for="attendanceMode_Online" class="option-label">Online</label>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="tshirtSize">tshirtSize:</label>
+<select name="tshirtSize" id="tshirtSize" class="form-control" options value="M" required>
+<option value="XS">XS</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+</div>
+<div class="form-group">
+<label for="bio">bio:</label>
+<textarea name="bio" id="bio" class="form-control" value="Tell us something about yourself..." cols="40" rows="5"></textarea>
+</div>
+<div class="form-group">
+<label for="resumeUpload">resumeUpload:</label>
+<input type="file" name="resumeUpload" id="resumeUpload" class="form-control" accept=".pdf,.docx" required>
+</div>
+<div class="form-group">
+<label for="agreeTerms">agreeTerms:</label>
+<input type="checkbox" name="agreeTerms" id="agreeTerms" class="form-control" required>
+</div>
+<!-- Validation: if age < 18 then error: Participants must be at least 18 years old. -->
+<input type="submit" value="Submit">
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  e.preventDefault();  // prevent actual submission
+  alert('Form submitted successfully!');
+});
+</script>
+</form>
+</div>
+</body>
+</html>

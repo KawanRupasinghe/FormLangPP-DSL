@@ -1,0 +1,29 @@
+form feedbackForm {
+    meta
+    title = "Event Feedback Form";
+
+    section attendeeInfo {
+        field name: text required;
+        field emailAddress: email required;
+        field attendedDate: date required;
+    }
+
+    section feedback {
+        field overallExperience: dropdown required default = "Good" options = ["Excellent", "Good", "Average", "Poor"];
+        field likedMost: textarea rows = 4 cols = 30;
+        field improvements: textarea rows = 4 cols = 30;
+        field recommend: radio required options = ["Yes", "No", "Maybe"];
+        field subscribeNewsletter: checkbox default = true;
+    }
+
+    section additional {
+        field suggestions: textarea rows = 3 cols = 30 default = "Additional suggestions...";
+        field uploadPhoto: file accept = ".jpg,.png";
+    }
+
+    validate {
+        if overallExperience == "Poor" {
+            error "We're sorry to hear that. Please provide more details in the improvements section.";
+        }
+    }
+}

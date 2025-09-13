@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head><title>FormLangPP</title>
+<link rel="stylesheet" href="formstyles.css">
+</head>
+<body>
+<div class="form-container">
+<form name="feedbackForm" method="post" action="#">
+<h1>FormLangPP</h1>
+<div class="form-group">
+<label for="name">name:</label>
+<input type="text" name="name" id="name" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="emailAddress">emailAddress:</label>
+<input type="email" name="emailAddress" id="emailAddress" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="attendedDate">attendedDate:</label>
+<input type="date" name="attendedDate" id="attendedDate" class="form-control" required>
+</div>
+<div class="form-group">
+<label for="overallExperience">overallExperience:</label>
+<select name="overallExperience" id="overallExperience" class="form-control" options value="Good" required>
+<option value="Excellent">Excellent</option>
+<option value="Good">Good</option>
+<option value="Average">Average</option>
+<option value="Poor">Poor</option>
+</select>
+</div>
+<div class="form-group">
+<label for="likedMost">likedMost:</label>
+<textarea name="likedMost" id="likedMost" class="form-control" cols="30" rows="4"></textarea>
+</div>
+<div class="form-group">
+<label for="improvements">improvements:</label>
+<textarea name="improvements" id="improvements" class="form-control" cols="30" rows="4"></textarea>
+</div>
+<div class="form-group">
+<label for="recommend">recommend:</label>
+<div id="recommend" class="form-control">
+<div class="radio-option">
+<input type="radio" name="recommend" value="Yes" id="recommend_Yes"><label for="recommend_Yes" class="option-label">Yes</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="recommend" value="No" id="recommend_No"><label for="recommend_No" class="option-label">No</label>
+</div>
+<div class="radio-option">
+<input type="radio" name="recommend" value="Maybe" id="recommend_Maybe"><label for="recommend_Maybe" class="option-label">Maybe</label>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="subscribeNewsletter">subscribeNewsletter:</label>
+<input type="checkbox" name="subscribeNewsletter" id="subscribeNewsletter" class="form-control" value="true">
+</div>
+<div class="form-group">
+<label for="suggestions">suggestions:</label>
+<textarea name="suggestions" id="suggestions" class="form-control" value="Additional suggestions..." cols="30" rows="3"></textarea>
+</div>
+<div class="form-group">
+<label for="uploadPhoto">uploadPhoto:</label>
+<input type="file" name="uploadPhoto" id="uploadPhoto" class="form-control" accept=".jpg,.png">
+</div>
+<!-- Validation: if overallExperience == Poor then error: We're sorry to hear that. Please provide more details in the improvements section. -->
+<input type="submit" value="Submit">
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  e.preventDefault();  // prevent actual submission
+  alert('Form submitted successfully!');
+});
+</script>
+</form>
+</div>
+</body>
+</html>

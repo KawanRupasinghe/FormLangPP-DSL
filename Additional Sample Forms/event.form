@@ -1,0 +1,32 @@
+form eventRegistration {
+    meta
+    title = "Event Registration Form";
+
+    section participantInfo {
+        field fullName: text required pattern = "[A-Za-z ]+";
+        field emailAddress: email required;
+        field phoneNumber: text required pattern = "[0-9]{10}";
+        field age: number required min = 18 max = 100;
+        field gender: dropdown required default = "Prefer not to say" options = ["Male", "Female", "Other", "Prefer not to say"];
+    }
+
+    section eventDetails {
+        field eventType: dropdown required options = ["Workshop", "Seminar", "Hackathon", "Meetup"];
+        field session: radio required options = ["Morning", "Afternoon", "Evening"];
+        field topics: checkbox options = ["AI", "Cybersecurity", "Web Dev", "Blockchain"];
+        field attendanceMode: radio required options = ["Onsite", "Online"];
+        field tshirtSize: dropdown required default = "M" options = ["XS", "S", "M", "L", "XL"];
+    }
+
+    section additionalInfo {
+        field bio: textarea rows = 5 cols = 40 default = "Tell us something about yourself...";
+        field resumeUpload: file required accept = ".pdf,.docx";
+        field agreeTerms: checkbox required;
+    }
+
+    validate {
+        if age < 18 {
+            error "Participants must be at least 18 years old.";
+        }
+    }
+}
