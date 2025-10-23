@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# FormLangPP-DSL
-Domain-Specific Language using Flex &amp; Bison for automated HTML form generation.
-=======
 # FormLangPP – HTML Form Generator using Lex and Yacc
 
 **FormLangPP** is a domain-specific language (DSL) for defining structured HTML forms. This compiler project uses **Lex** (Flex) and **Yacc** (Bison) to parse form specifications and generate complete, styled HTML output with basic client-side validation.
@@ -9,7 +5,7 @@ Domain-Specific Language using Flex &amp; Bison for automated HTML form generati
 > 👤 **Name**: P W K W Rupasinghe  
 > 🆔 **IT Number**: IT23283312
 
-# Demo Video Link
+## Demo Video Link
 
 https://youtu.be/ahkRoUjaPgY?si=W3SiBQtBo8Pk-F7w
 
@@ -17,6 +13,7 @@ https://youtu.be/ahkRoUjaPgY?si=W3SiBQtBo8Pk-F7w
 
 ## Project Structure
 
+```
 ├── lexer.l # Lex file: token definitions
 ├── parser.y # Yacc file: grammar rules
 ├── types.h # Structs for attributes and expressions
@@ -33,6 +30,7 @@ https://youtu.be/ahkRoUjaPgY?si=W3SiBQtBo8Pk-F7w
 │ └── Demo Video Link.pdf # Contains demo video link
 
 └── Additional Sample Forms
+```
 
 ## Dependencies
 
@@ -41,24 +39,33 @@ https://youtu.be/ahkRoUjaPgY?si=W3SiBQtBo8Pk-F7w
 - **GCC** – C compiler
 - **Make**
 
-### Installation
+## Installation
 
-# Ubuntu / Debian
+#### Ubuntu / Debian
 
+```bash
 sudo apt install flex bison gcc
 make
+```
 
-# macOS (with Homebrew)
+#### macOS (with Homebrew)
 
+```bash
 brew install flex bison gcc
 make
-⚙️ How to Compile and Run
+```
+
+## How to Compile and Run
 
 1. Build the Compiler
+   ```bash
    Make
+   ```
 
-2. Generate HTML from a FormLangPP File
+3. Generate HTML from a FormLangPP File
+   ```bash
    ./formgen < test.form
+   ```
 
 This will generate an output.html file.
 
